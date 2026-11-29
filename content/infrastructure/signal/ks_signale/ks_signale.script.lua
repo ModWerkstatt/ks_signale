@@ -432,7 +432,7 @@ function data()
                     edgeOffset = -offset_x,
                     model = {
                    	    id = resolve(licht_oben .. ".mdl"),
-                        transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.5, optikOffset_y-0.055, optikOffset_z+0.06, 1 }
+                        transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.5, optikOffset_y, optikOffset_z+0.01, 1 }
              		}
              	})
             end
