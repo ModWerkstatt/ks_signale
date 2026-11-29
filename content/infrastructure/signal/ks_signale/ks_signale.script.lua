@@ -312,7 +312,7 @@ function data()
             elseif statusZSAoben > 2 and statusZSAoben <= 15 then -- ZSA3 display
                 zsaOben = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/zs3_" .. statusZSAoben .. "0.mdl"
             elseif statusZSAoben > 15 and statusZSAoben < 30 then -- zsa tafel
-                zsaOben = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/zs3_tafel_" .. statusZSAoben-13 .. "0.mdl"
+                zsaOben = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/zs3_tafel_" .. (statusZSAoben-13) .. "0.mdl"
                 offset_x_zsa = -0.01
                 offset_z_zsa = -5.1
             elseif statusZSAoben == 30 then
@@ -346,9 +346,22 @@ function data()
             end
         end
 
-
 		-- build it
 		local edgeModels = {}
+
+        -- specialties and exceptions
+        if isLed and statusVkb >= 2 and optikSelected ~= 2 and optikSelected ~= 6 then -- RGB lights and option for VKB, only for Msig and Esig
+            lichtOffset_y_green = lichtOffset_y_green-0.15
+            lichtOffset_z_green = lichtOffset_z_green-0.2
+            table.insert(edgeModels, {
+                edgeOffset = -offset_x,
+                model = {
+                   id = resolve("optiken_msig_vkb_spezial_led.mdl"),
+                	transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.45, optikOffset_y, lichtOffset_z_red, 1 }
+                }
+            })     
+        end
+
         table.insert(edgeModels, {
             edgeOffset = -offset_x,
             model = {
@@ -419,7 +432,7 @@ function data()
                     edgeOffset = -offset_x,
                     model = {
                    	    id = resolve(licht_oben .. ".mdl"),
-                        transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.45, optikOffset_y, optikOffset_z, 1 }
+                        transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.5, optikOffset_y-0.055, optikOffset_z+0.06, 1 }
              		}
              	})
             end
@@ -432,7 +445,8 @@ function data()
              		}
              	})
             end
-        elseif statusWiederholer >= 2 then
+        end
+        if statusWiederholer >= 2 then
             if statusWiederholer == 2 then
                 table.insert(edgeModels, {
                 	edgeOffset = -offset_x,
@@ -452,9 +466,9 @@ function data()
              	})
             end
         end
-        if showGreenLight then -- if Hp0 or Dunkelschaltung is selected, no extra light
+        if showGreenLight and greenLight ~= licht_oben then -- if Hp0 or Dunkelschaltung is selected, no extra light
             local greenLightName = greenLight
-            if greenLight ~= licht_oben and isLed then
+            if isLed then
                 greenLightName = greenLight .. ledSuffix
             end
 
@@ -487,7 +501,7 @@ function data()
         result.edgeModels = edgeModels
 		result.cost = 20000
 		result.maintenanceCost = 5000
-
+debugPrint(result)
 		return result
 
 	end
