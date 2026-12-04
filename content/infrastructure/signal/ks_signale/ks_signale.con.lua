@@ -85,10 +85,10 @@ function data()
                 uiType = "ComboBox",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/hauptsignal_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = 6,
+                        threshold = "==6",
                     },
                 },
 		    },
@@ -101,10 +101,10 @@ function data()
                 uiType = "ComboBox",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/vorsignal_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
             	    params = {
                	        key = "mw_ks_optik",
-               	        threshold = 6,
+               	        threshold = ">=6",
                     },
                 },
 		    },
@@ -117,10 +117,10 @@ function data()
                 uiType = "Button",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/optik_licht_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = 1,
+                        threshold = "=1",
                     },
                 },
 		    },
@@ -133,10 +133,10 @@ function data()
                 uiType = "Button",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/optik_licht_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = 2,
+                        threshold = "=2",
                     },
                 },
 		    },
@@ -149,10 +149,10 @@ function data()
                 uiType = "Button",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/optik_licht_2_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
-                        key = "mw_ks_optik",
-                        threshold = 6,
+                        key = "mw_ks_optik|mw_ks_optik",
+                        threshold = "==3|==5",
                     },
                 },
 		    },
@@ -165,10 +165,10 @@ function data()
                 uiType = "Button",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/optik_licht_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = 4,
+                        threshold = "==4",
                     },
                 },
 		    },
@@ -181,10 +181,10 @@ function data()
                 uiType = "Button",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/optik_licht_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = 6,
+                        threshold = "==6",
                     },
                 },
 		    },
@@ -215,10 +215,10 @@ function data()
 				uiType = "ComboBox",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/hauptsignal_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = 6,
+                        threshold = "<6",
                     },
                 },
 	        },
@@ -240,10 +240,11 @@ function data()
                 uiType = "ComboBox",
                 postConstructionModifiable = true,
                 checkEnabledScript = {
-            	    fileName = "script/zusatz_unten2_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
-               	        key = "mw_ks_mast",
-                        threshold = 5,
+               	        key = "mw_ks_mast|mw_ks_mast|mw_ks_mast",
+                        threshold = "==2|==5|==6",
+                        fallback = "Disabled",
                     },
                 },
             },
@@ -278,10 +279,10 @@ function data()
                 group = "generalParams",
                 displayMode = "Horizontal",
                 checkEnabledScript = {
-            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/oneway_construction.script@checkEnabledFn",
+            	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
-               	        key = "mw_ks_waypoint",
-                        threshold = 1,
+                   	    key = "mw_ks_waypoint",
+                        threshold = "==1",
                     },
                 },
             },
