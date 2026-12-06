@@ -104,7 +104,7 @@ function data()
             	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
             	    params = {
                	        key = "mw_ks_optik",
-               	        threshold = ">=6",
+               	        threshold = "<6",
                     },
                 },
 		    },
@@ -120,7 +120,7 @@ function data()
             	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = "=1",
+                        threshold = "==1",
                     },
                 },
 		    },
@@ -136,7 +136,7 @@ function data()
             	    fileName = "mw_signalkomponenten::/infrastructure/signal/mw_signalkomponenten/script/signal_construction.script@checkEnabledFn",
                     params = {
                         key = "mw_ks_optik",
-                        threshold = "=2",
+                        threshold = "==2",
                     },
                 },
 		    },
