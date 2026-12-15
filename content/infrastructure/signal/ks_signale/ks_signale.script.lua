@@ -259,7 +259,7 @@ function data()
                 end
             end
             signOffset_x = signOffset_x-0.17
-            signOffset_y = signOffset_y-0.575
+            signOffset_y = isLeft and signOffset_y+0.6 or signOffset_y-0.575
             signOffset_z = signOffset_z+2.05
         elseif optikSelected >= 3 and optikSelected <= 5 then -- MASig
             hasPostHWideSign = true
