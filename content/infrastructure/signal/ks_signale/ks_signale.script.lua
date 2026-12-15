@@ -501,7 +501,7 @@ function data()
         result.edgeModels = edgeModels
 		result.cost = 20000
 		result.maintenanceCost = 5000
-debugPrint(result)
+
 		return result
 
 	end
