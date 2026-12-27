@@ -26,7 +26,7 @@ return {
 					transf = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },
 				},
 				visibleFrom = 0,
-				visibleTo = 200,
+				visibleTo = 500,
 			},
 		},
 		metadata = {
